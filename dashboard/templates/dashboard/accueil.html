@@ -26,7 +26,10 @@
   {% csrf_token %}
   <textarea name="texte">{{ texte }}</textarea>
   <button>Enregistrer</button>
-  <button formaction="{% url 'supprimer_note' numero %}">Supprimer</button>
+</form>
+<form method="post" action="{% url 'supprimer_note' numero %}">
+  {% csrf_token %}
+  <button>Supprimer la note</button>
 </form>
 
 <!-- DEPENSE -->
@@ -45,7 +48,10 @@
   <button>Ajouter</button>
 </form>
 {% for depense in depenses %}
-<p>{{ depense.nom }} : {{ depense.montant }} €</p>
+<form method="post" action="{% url 'supprimer_depense' depense.pk %}">
+  {% csrf_token %} {{ depense.nom }} : {{ depense.montant }} €
+  <button>Supprimer</button>
+</form>
 {% endfor %}
 
 <!-- TOTAL -->

@@ -11,4 +11,5 @@ urlpatterns = [
     path("note/<int:numero>/modifier/", views.modifier_note, name="modifier_note"),
     path("note/<int:numero>/supprimer/", views.supprimer_note, name="supprimer_note"),
     path("depense/ajouter/", views.ajouter_depense, name="ajouter_depense"),
+    path("depense/<int:pk>/supprimer/", views.supprimer_depense, name="supprimer_depense"),
 ]
