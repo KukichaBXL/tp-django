@@ -11,3 +11,8 @@ def accueil(request):
 def ajouter(request):
     Tache.objects.create(titre=request.POST["titre"])
     return redirect("accueil")
+
+
+def terminer(request, pk):
+    Tache.objects.filter(pk=pk).update(faite=True)
+    return redirect("accueil")

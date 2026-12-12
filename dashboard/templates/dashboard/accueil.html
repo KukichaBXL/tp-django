@@ -16,7 +16,13 @@
 
     <ul>
       {% for tache in taches %}
-      <li>{{ tache.titre }}</li>
+      <li>
+        <span>{{ tache.titre }}</span>
+        <form method="post" action="{% url 'terminer' tache.pk %}">
+          {% csrf_token %}
+          <button>Fait</button>
+        </form>
+      </li>
       {% empty %}
       <li>Rien à faire.</li>
       {% endfor %}
