@@ -1,5 +1,10 @@
 from django.shortcuts import render
 
+from .models import Tache
+
 
 def accueil(request):
-    return render(request, "dashboard/accueil.html")
+    contexte = {
+        "taches": Tache.objects.filter(faite=False),
+    }
+    return render(request, "dashboard/accueil.html", contexte)

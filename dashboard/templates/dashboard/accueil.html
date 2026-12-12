@@ -7,5 +7,13 @@
   <body>
     <h1>Mon dashboard</h1>
     <p><a href="/admin/">Ajouter ou modifier</a></p>
+    <h2>Tâches à faire</h2>
+    <ul>
+      {% for tache in taches %}
+      <li>{{ tache.titre }}</li>
+      {% empty %}
+      <li>Rien à faire.</li>
+      {% endfor %}
+    </ul>
   </body>
 </html>
