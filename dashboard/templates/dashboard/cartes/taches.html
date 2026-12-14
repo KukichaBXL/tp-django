@@ -1,0 +1,19 @@
+<div class="carte">
+  <h2>Tâches</h2>
+  <form class="ajout" method="post" action="{% url 'ajouter' %}">
+    {% csrf_token %}
+    <input name="titre" placeholder="Nouvelle tâche" required />
+    <button>Ajouter</button>
+  </form>
+  {% for tache in taches %}
+  <form
+    class="item"
+    method="post"
+    action="{% url 'supprimer' tache.pk %}"
+  >
+    {% csrf_token %}
+    <span>{{ tache.titre }}</span>
+    <button class="discret">Supprimer</button>
+  </form>
+  {% endfor %}
+</div>

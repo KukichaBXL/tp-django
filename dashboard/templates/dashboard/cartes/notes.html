@@ -1,0 +1,25 @@
+<div class="carte">
+  <h2>Notes</h2>
+  <div class="notes">
+    {% for note in notes %}
+    <a href="{% url 'note' forloop.counter0 %}"
+      >Note {{ forloop.counter }}</a
+    >
+    {% endfor %}
+  </div>
+  <form method="post" action="{% url 'modifier_note' numero %}">
+    {% csrf_token %}
+    <textarea name="texte">{{ texte }}</textarea>
+    <button>Enregistrer</button>
+  </form>
+  <div class="actions" style="margin-top: 10px">
+    <form method="post" action="{% url 'nouvelle_note' %}">
+      {% csrf_token %}
+      <button class="discret">Nouvelle note</button>
+    </form>
+    <form method="post" action="{% url 'supprimer_note' numero %}">
+      {% csrf_token %}
+      <button class="discret">Supprimer la note</button>
+    </form>
+  </div>
+</div>

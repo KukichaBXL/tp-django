@@ -99,7 +99,8 @@ def supprimer_note(request, numero):
 
 @login_required
 def ajouter_depense(request):
-    Depense.objects.create(nom=request.POST["nom"], montant=request.POST["montant"])
+    if float(request.POST["montant"]) >= 0:
+        Depense.objects.create(nom=request.POST["nom"], montant=request.POST["montant"])
     return redirect("accueil")
 
 

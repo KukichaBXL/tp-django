@@ -1,0 +1,15 @@
+<div class="entete">
+  <h1>Mon dashboard</h1>
+  <div class="actions">
+    <form method="post" action="{% url 'theme' %}">
+      {% csrf_token %}
+      <button class="discret">Clair / Sombre</button>
+    </form>
+    <a href="{% url 'admin:index' %}">Admin</a>
+    <form method="post" action="{% url 'admin:logout' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{% url 'accueil' %}" />
+      <button class="discret">Déconnexion</button>
+    </form>
+  </div>
+</div>

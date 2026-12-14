@@ -1,0 +1,31 @@
+<div class="carte">
+  <h2>Dépenses</h2>
+  <form class="ajout" method="post" action="{% url 'ajouter_depense' %}">
+    {% csrf_token %}
+    <input name="nom" placeholder="Nom" required />
+    <input
+      name="montant"
+      type="number"
+      step="0.01"
+      min="0"
+      placeholder="Montant"
+      required
+    />
+    <button>Ajouter</button>
+  </form>
+  {% for depense in depenses %}
+  <form
+    class="item"
+    method="post"
+    action="{% url 'supprimer_depense' depense.pk %}"
+  >
+    {% csrf_token %}
+    <span>{{ depense.nom }} : {{ depense.montant }} €</span>
+    <button class="discret">Supprimer</button>
+  </form>
+  {% endfor %}
+  <div class="total">
+    <span>Total</span>
+    <span>{{ total|floatformat:2 }} €</span>
+  </div>
+</div>

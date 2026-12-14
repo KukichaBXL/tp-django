@@ -7,135 +7,20 @@
     <link rel="stylesheet" href="{% static 'dashboard/style.css' %}" />
   </head>
   <body class="{% if request.session.clair %}clair{% endif %}">
-    {% if user.is_authenticated %}
-
-    <div class="entete">
-      <h1>Mon dashboard</h1>
-      <div class="actions">
-        <form method="post" action="{% url 'theme' %}">
-          {% csrf_token %}
-          <button class="discret">Clair / Sombre</button>
-        </form>
-        <a href="{% url 'admin:index' %}">Admin</a>
-        <form method="post" action="{% url 'admin:logout' %}">
-          {% csrf_token %}
-          <input type="hidden" name="next" value="{% url 'accueil' %}" />
-          <button class="discret">Déconnexion</button>
-        </form>
-      </div>
-    </div>
+    {% if user.is_authenticated %} {% include "dashboard/cartes/entete.html" %}
+    {% include "dashboard/cartes/heure_meteo.html" %}
 
     <div class="ligne">
-      <div class="carte">
-        <p class="gros">{% now "H:i" %}</p>
-        <p class="gris">{% now "l d/m/Y" %}</p>
-      </div>
-      <div class="carte">
-        <p class="gros">{{ picto }} {{ temperature }}</p>
-        <p class="gris">Bruxelles, {{ temps }}</p>
-      </div>
-    </div>
-
-    <div class="ligne">
-      <div class="carte">
-        <h2>Tâches</h2>
-        <form class="ajout" method="post" action="{% url 'ajouter' %}">
-          {% csrf_token %}
-          <input name="titre" placeholder="Nouvelle tâche" required />
-          <button>Ajouter</button>
-        </form>
-        {% for tache in taches %}
-        <form
-          class="item"
-          method="post"
-          action="{% url 'supprimer' tache.pk %}"
-        >
-          {% csrf_token %}
-          <span>{{ tache.titre }}</span>
-          <button class="discret">Supprimer</button>
-        </form>
-        {% endfor %}
-      </div>
-
-      <div class="carte">
-        <h2>Notes</h2>
-        <div class="notes">
-          {% for note in notes %}
-          <a href="{% url 'note' forloop.counter0 %}"
-            >Note {{ forloop.counter }}</a
-          >
-          {% endfor %}
-        </div>
-        <form method="post" action="{% url 'modifier_note' numero %}">
-          {% csrf_token %}
-          <textarea name="texte">{{ texte }}</textarea>
-          <button>Enregistrer</button>
-        </form>
-        <div class="actions" style="margin-top: 10px">
-          <form method="post" action="{% url 'nouvelle_note' %}">
-            {% csrf_token %}
-            <button class="discret">Nouvelle note</button>
-          </form>
-          <form method="post" action="{% url 'supprimer_note' numero %}">
-            {% csrf_token %}
-            <button class="discret">Supprimer la note</button>
-          </form>
-        </div>
-      </div>
-
-      <div class="carte">
-        <h2>Dépenses</h2>
-        <form class="ajout" method="post" action="{% url 'ajouter_depense' %}">
-          {% csrf_token %}
-          <input name="nom" placeholder="Nom" required />
-          <input
-            name="montant"
-            type="number"
-            step="0.01"
-            placeholder="Montant"
-            required
-          />
-          <button>Ajouter</button>
-        </form>
-        {% for depense in depenses %}
-        <form
-          class="item"
-          method="post"
-          action="{% url 'supprimer_depense' depense.pk %}"
-        >
-          {% csrf_token %}
-          <span>{{ depense.nom }} : {{ depense.montant }} €</span>
-          <button class="discret">Supprimer</button>
-        </form>
-        {% endfor %}
-        <div class="total">
-          <span>Total</span>
-          <span>{{ total|floatformat:2 }} €</span>
-        </div>
-      </div>
+      <!-- TACHES  -->
+      {% include "dashboard/cartes/taches.html" %}
+      <!-- NOTES -->
+      {% include "dashboard/cartes/notes.html" %}
+      <!-- DEPENSES  -->
+      {% include "dashboard/cartes/depenses.html" %}
     </div>
 
     {% else %}
-
-    <!-- Pas connecté : on affiche seulement la connexion -->
-    <div class="carte connexion">
-      <h2>Connexion</h2>
-      {% if erreur %}
-      <p class="erreur">{{ erreur }}</p>
-      {% endif %}
-      <form method="post" action="{% url 'connexion' %}">
-        {% csrf_token %}
-        <input name="username" placeholder="Utilisateur" required />
-        <input
-          name="password"
-          type="password"
-          placeholder="Mot de passe"
-          required
-        />
-        <button>Se connecter</button>
-      </form>
-    </div>
-
-    {% endif %}
+    <!-- MOD CONNEXION -->
+    {% include "dashboard/cartes/connexion.html" %} {% endif %}
   </body>
 </html>
