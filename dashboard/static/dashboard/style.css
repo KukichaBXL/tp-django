@@ -1,0 +1,182 @@
+/* Police prise sur Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap");
+
+/* Couleurs du mode sombre (par défaut) */
+body {
+  --fond: #0f1117;
+  --carte: #191c25;
+  --champ: #11131a;
+  --bord: #2a2e3b;
+  --texte: #eef0f5;
+  --gris: #9298a8;
+  --accent: #5eead4;
+  --sur-accent: #06231e;
+}
+
+/* Couleurs du mode clair */
+body.clair {
+  --fond: #f4f5f8;
+  --carte: #ffffff;
+  --champ: #f8f9fb;
+  --bord: #e3e5ec;
+  --texte: #161a24;
+  --gris: #636a7a;
+  --accent: #0f766e;
+  --sur-accent: #ffffff;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1150px;
+  padding: 32px 24px;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Manrope", sans-serif;
+}
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0;
+}
+h2 {
+  font-size: 18px;
+  margin: 0 0 16px;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+form {
+  margin: 0;
+}
+
+/* Mise en page */
+.entete,
+.actions,
+.ajout,
+.item,
+.total {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.entete {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.carte {
+  flex: 1;
+  min-width: 280px;
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+.gros {
+  font-size: 46px;
+  font-weight: 800;
+  margin: 0;
+}
+.gris {
+  color: var(--gris);
+  margin: 4px 0 0;
+}
+
+/* Listes */
+.ajout {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.ajout input {
+  flex: 1;
+  min-width: 80px;
+}
+.item {
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--bord);
+}
+.total {
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Notes */
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.notes a {
+  padding: 6px 12px;
+  border: 1px solid var(--bord);
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* Champs et boutons */
+input,
+textarea {
+  box-sizing: border-box;
+  background: var(--champ);
+  color: var(--texte);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+}
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+}
+textarea {
+  width: 100%;
+  height: 170px;
+  margin-bottom: 8px;
+}
+button {
+  background: var(--accent);
+  color: var(--sur-accent);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  opacity: 0.85;
+}
+button.discret {
+  background: transparent;
+  color: var(--gris);
+  border-color: var(--bord);
+}
+
+/* Connexion */
+.connexion {
+  max-width: 320px;
+  margin: 100px auto;
+}
+.connexion input,
+.connexion button {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.erreur {
+  color: #f87171;
+  font-weight: 600;
+}
