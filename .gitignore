@@ -3,3 +3,4 @@ notes.txt
 .envstaticfiles/
 .env.local
 .vercel
+__pycache__/
