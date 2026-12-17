@@ -1,6 +1,5 @@
 from django.db import models
 
-
 class Tache(models.Model):
     titre = models.CharField(max_length=100)
 
@@ -10,3 +9,6 @@ class Tache(models.Model):
 class Depense(models.Model):
     nom = models.CharField(max_length=100)
     montant = models.FloatField()
+
+class Notes(models.Model):
+    contenu = models.TextField(blank=True)
