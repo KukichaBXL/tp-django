@@ -2,8 +2,7 @@ from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from urllib.request import urlopen
-from .models import Depense, Tache
-
+from .models import Depense, Notes, Tache
 
 # Page d'accueil : rassemble les données et les affiche
 def accueil(request, numero=0):
@@ -60,13 +59,13 @@ def supprimer(request, pk):
 # Fichier des notes (séparées par ---)
 
 def lire_notes():
-    with open("notes.txt") as fichier:
-        return fichier.read().split("---")
-
+    fiche = Notes.objects.first()
+    if fiche:
+        return fiche.contenu.split("---")
+    return [""]
 
 def ecrire_notes(notes):
-    with open("notes.txt", "w") as fichier:
-        fichier.write("---".join(notes))
+    Notes.objects.update_or_create(pk=1, defaults={"contenu": "---".join(notes)})
 
 
 # Notes
